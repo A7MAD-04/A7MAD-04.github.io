@@ -6,29 +6,41 @@
   <title>Ahmad Firas Elaina — Data Scientist & ML Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css"/>
+  <script>
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+  </script>
 </head>
 <body>
 
   <!-- NAV -->
   <nav id="navbar">
-    <div class="nav-logo">Ahmad <span>Elaina</span></div>
+    <a href="#hero" class="nav-logo" aria-label="Home">
+      <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+        <path d="M20 4 L35 36 H28.5 L20 17 L11.5 36 H5 Z" fill="currentColor"/>
+        <path d="M14.5 29 H25.5 L23.3 24.5 H16.7 Z" fill="var(--crimson)"/>
+      </svg>
+    </a>
     <ul class="nav-links" id="nav-links">
+      <li><a href="#hero" class="active">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#certificates">Certifications</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <a href="Ahmad_Firas_Elaina_CV.pdf" download class="btn btn-nav-cv">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download CV
-        </a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <a href="Ahmad_Firas_Elaina_CV.pdf" download class="btn-nav-cv">
+        Download CV
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </a>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
@@ -36,484 +48,425 @@
   </nav>
 
   <!-- HERO -->
-  <section id="hero">
-    <div class="hero-content">
-      <div class="hero-tag">
-        <span class="tag-pulse"></span>
-        Available for opportunities
-      </div>
-      <h1>Ahmad Firas<br/><span class="accent-text">Elaina</span></h1>
-      <p class="hero-title">ML/AI Engineer &middot; Data Scientist &middot; Data Engineer &middot; Data Analyst</p>
-      <p class="hero-sub">
-        Building end-to-end AI systems — from ETL pipelines and trained ML models
-        to REST APIs and containerized deployments.
-        Published researcher at <strong>ACM ICICS '26</strong>.
-      </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="#research" class="btn btn-outline">Research Paper ↗</a>
-        <a href="Ahmad_Firas_Elaina_CV.pdf" download class="btn btn-download-cv">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download CV
-        </a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <div class="stat-gpa">3.99</div>
-          <div class="stat-label">GPA / 4.0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num" data-target="1">0</div>
-          <div class="stat-label">Research Publication</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num" data-target="3">0</div>
-          <div class="stat-label">Projects</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num" data-target="4">0</div>
-          <div class="stat-label">Certifications</div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-photo-frame">
-        <img src="profile.png" alt="Ahmad Firas Elaina" class="hero-photo" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-header">
-      <div class="section-label">01 / About</div>
-      <h2 class="section-title">About Me</h2>
-      <p class="section-sub">Data Scientist with a product mindset</p>
-    </div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I'm a <strong>recent Data Science graduate</strong> from Jordan University of Science and Technology with a GPA of <strong>3.99/4.0</strong>. I have a peer-reviewed publication at <strong>ACM ICICS '26</strong>, NVIDIA-certified expertise in deep learning and NLP, and hands-on experience from internships at ProgressSoft Corporation (AI, Data Science &amp; Software Development) and Euro Arab Insurance Group (Software Engineering).</p>
-        <br/>
-        <p>I specialize in building <strong>end-to-end AI systems</strong> — from raw data ingestion and ETL pipelines to trained ML models, REST APIs, and containerized deployments. My work lives in production-ready code, not just notebooks.</p>
-        <br/>
-        <p>I'm actively seeking a full-time role across the Data Science spectrum — backed by strong fundamentals, hands-on engineering, and published research.</p>
-        <div class="role-tags">
-          <span>ML Engineering</span>
-          <span>NLP &amp; AI Research</span>
-          <span>Data Engineering</span>
-          <span>Analytics &amp; BI</span>
-          <span>MLOps</span>
-        </div>
-        <div class="about-links">
-          <a href="https://www.linkedin.com/in/ahmad-elaina-75ba7a319/" target="_blank" class="social-btn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-            LinkedIn
+  <header id="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow"><span class="eyebrow-line"></span>Data Science &bull; AI Engineering</div>
+        <h1>Hi, I'm<br/><span class="hero-name">Ahmad Elaina</span></h1>
+        <p class="hero-title">Data Science Graduate &amp; AI / ML Engineer</p>
+        <p class="hero-sub">
+          Building end-to-end AI systems — from ETL pipelines and trained ML models
+          to REST APIs and containerized deployments. Published researcher at
+          <strong>ACM ICICS '26</strong>.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary">
+            View My Projects
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
-          <a href="mailto:ahmadalaina09@gmail.com" class="social-btn">
+          <a href="#contact" class="btn btn-ghost-light">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6Z"/><path d="m22 6-10 7L2 6"/></svg>
-            Email
-          </a>
-          <a href="https://github.com/A7MAD-04" target="_blank" class="social-btn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .3.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
-            GitHub
+            Contact Me
           </a>
         </div>
-        <div class="about-extra">
-          <div class="about-extra-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <strong>+962 797 379 552</strong>
-          </div>
-          <div class="about-extra-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <strong>Arabic</strong> (Native) &middot; <strong>English</strong> (Fluent)
-          </div>
-        </div>
       </div>
-      <div class="about-cards">
-        <div class="info-card">
-          <div class="info-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          </div>
-          <div class="info-body">
-            <div class="info-title">Education</div>
-            <div class="info-val">B.S. Data Science — Recent Graduate</div>
-            <div class="info-sub">Jordan University of Science &amp; Technology · Sep 2026</div>
-          </div>
-        </div>
-        <div class="info-card">
-          <div class="info-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <div class="info-body">
-            <div class="info-title">Location</div>
-            <div class="info-val">Amman, Jordan</div>
-          </div>
-        </div>
-        <div class="info-card">
-          <div class="info-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <div class="info-body">
-            <div class="info-title">Research</div>
-            <div class="info-val">Published — ACM ICICS '26</div>
-            <div class="info-sub">International Conference on Intelligent Computing and Information Systems</div>
-          </div>
-        </div>
-        <div class="info-card">
-          <div class="info-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-          </div>
-          <div class="info-body">
-            <div class="info-title">Focus Areas</div>
-            <div class="info-val">ML Engineering · NLP · Data Engineering</div>
-          </div>
+      <div class="hero-visual">
+        <div class="hero-arc"></div>
+        <div class="hero-photo-frame">
+          <img src="profile.png" alt="Ahmad Firas Elaina" class="hero-photo" />
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="section-header">
-      <div class="section-label">02 / Experience</div>
-      <h2 class="section-title">Experience</h2>
-      <p class="section-sub">Hands-on across the ML lifecycle and production software</p>
-    </div>
-    <div class="timeline">
-      <div class="exp-item">
-        <span class="exp-dot"></span>
-        <div class="exp-head">
-          <span class="exp-role">Data Entry Specialist</span>
-          <span class="exp-meta">Part-Time, Amman · Nov 2024 – Present</span>
-        </div>
-        <div class="exp-org">BRZ</div>
-        <ul class="exp-bullets">
-          <li>High-volume order records in Excel; workflows cutting processing time and errors.</li>
-        </ul>
-      </div>
+  <main>
 
-      <div class="exp-item">
-        <span class="exp-dot"></span>
-        <div class="exp-head">
-          <span class="exp-role">AI, Data Science &amp; Software Development Intern</span>
-          <span class="exp-meta">Amman, Jordan · Jun – Aug 2026</span>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-head"><span class="sec-num">01.</span> About Me</div>
+          <h2 class="about-heading">A Passion for<br/>Data &amp; Innovation</h2>
+          <p>I'm a <strong>recent Data Science graduate</strong> from Jordan University of Science and Technology with a GPA of <strong>3.99/4.0</strong>, a peer-reviewed publication at <strong>ACM ICICS '26</strong>, and hands-on experience from internships at ProgressSoft Corporation and Euro Arab Insurance Group.</p>
+          <p>I specialize in building <strong>end-to-end AI systems</strong> — from raw data ingestion and ETL pipelines to trained ML models, REST APIs, and containerized deployments. My work lives in production-ready code, not just notebooks.</p>
+          <a href="Ahmad_Firas_Elaina_CV.pdf" download class="text-link">Download My CV
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
         </div>
-        <div class="exp-org">ProgressSoft Corporation</div>
 
-        <div class="exp-track">AI &amp; Data Science Track</div>
-        <ul class="exp-bullets">
-          <li>Full ML/DL curriculum built mostly from scratch: text processing, classical ML, neural nets, transformers, compression, serving.</li>
-          <li>NLP pipeline on IMDB 50K: tokenizers, TF-IDF, Elasticsearch indexing, Logistic Regression/SVM with regularization and Optuna tuning.</li>
-          <li>MLPs, CNNs, autoencoders, LSTM/GRU and Transformers in PyTorch/TensorFlow, plus BERT fine-tuning with PEFT.</li>
-          <li>8-bit quantization, ONNX export, FastAPI serving, load-tested to 100 parallel requests.</li>
-        </ul>
+        <div class="about-info">
+          <div class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+            </div>
+            <div>
+              <div class="info-title">Education</div>
+              <div class="info-val">Jordan University of Science and Technology (JUST)</div>
+              <div class="info-sub">B.S. Data Science · GPA 3.99 · 2022 – 2026</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            </div>
+            <div>
+              <div class="info-title">Location</div>
+              <div class="info-val">Amman, Jordan</div>
+              <div class="info-sub">Arabic (Native) · English (Fluent)</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div>
+              <div class="info-title">Email</div>
+              <div class="info-val"><a href="mailto:ahmadalaina09@gmail.com">ahmadalaina09@gmail.com</a></div>
+              <div class="info-sub">+962 797 379 552</div>
+            </div>
+          </div>
+        </div>
 
-        <div class="exp-track">Software Development Track</div>
-        <ul class="exp-bullets">
-          <li>Java CLI banking app (auth, deposits, transfers), layered architecture; GitLab branching, peer review, 40+ tests.</li>
-        </ul>
-      </div>
-
-      <div class="exp-item">
-        <span class="exp-dot"></span>
-        <div class="exp-head">
-          <span class="exp-role">Software Engineer Intern</span>
-          <span class="exp-meta">Amman, Jordan · Sep – Oct 2026</span>
-        </div>
-        <div class="exp-org">Euro Arab Insurance Group</div>
-        <ul class="exp-bullets">
-          <li>Built a full-stack, Arabic (RTL) internal IT ticketing system using React (TypeScript), FastAPI, and SQLite, featuring a multi-level approval workflow across 8 request forms with role-based permissions derived from department and job title.</li>
-          <li>Implemented secure session-based authentication, wrote 143 automated backend tests, and prepared deployment to an offline Windows Server internal environment using NSSM.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESEARCH -->
-  <section id="research">
-    <div class="section-header">
-      <div class="section-label">03 / Research</div>
-      <h2 class="section-title">Research &amp; Publications</h2>
-      <p class="section-sub">Peer-reviewed work at international conferences</p>
-    </div>
-    <div class="research-card">
-      <div class="research-top">
-        <div class="research-badges">
-          <span class="acm-badge">ACM</span>
-          <span class="conf-badge">ICICS '26</span>
-          <span class="conf-location">Irbid, Jordan · May 2026</span>
-        </div>
-        <span class="research-pages">7-page proceedings</span>
-      </div>
-      <h3 class="research-title">
-        An End-to-End Data Engineering Pipeline for AI-Assisted Project Domain Classification Using Multi-Source Data
-      </h3>
-      <div class="research-doi">DOI: <a href="https://doi.org/10.1145/3812734.3813717" target="_blank">10.1145/3812734.3813717</a></div>
-      <p class="research-authors">
-        Alaa Alhowaide · <strong>Ahmad Elaina</strong> · Ayoub Malkawi · Osama Almallah · Yaqoub Alothman
-      </p>
-      <p class="research-abstract">
-        Designed and evaluated a full ETL pipeline ingesting 486 labeled records across 38 technical domains from heterogeneous sources (JSON, CSV, unstructured text). Benchmarked Logistic Regression, Random Forest, and BERT — detecting and resolving label leakage that boosted BERT macro F1 by <strong>10×</strong> (0.05 → 0.52). Proposed a human-in-the-loop deployment strategy estimated to reduce manual classification labor by <strong>75–80%</strong> in enterprise environments.
-      </p>
-      <div class="research-metrics">
-        <div class="r-metric">
-          <span class="r-val">486</span>
-          <span class="r-key">Records Curated</span>
-        </div>
-        <div class="r-metric">
-          <span class="r-val">38</span>
-          <span class="r-key">Technical Domains</span>
-        </div>
-        <div class="r-metric">
-          <span class="r-val">67.37%</span>
-          <span class="r-key">Best Test Accuracy</span>
-        </div>
-        <div class="r-metric">
-          <span class="r-val">75–80%</span>
-          <span class="r-key">Labor Reduction</span>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-gpa">3.99</div>
+            <div class="stat-label">GPA / 4.0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="1">0</div>
+            <div class="stat-label">Research Publication</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="3">0</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="5">0</div>
+            <div class="stat-label">Certifications</div>
+          </div>
         </div>
       </div>
-      <div class="research-footer">
-        <div class="research-tags">
-          <span>ETL Pipeline</span>
-          <span>BERT</span>
-          <span>Random Forest</span>
-          <span>Synthetic Data</span>
-          <span>NLP</span>
-          <span>Feature Engineering</span>
-          <span>Label Leakage</span>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-top">
+        <div>
+          <div class="section-head"><span class="sec-num">02.</span> Experience</div>
+          <p class="section-sub">Hands-on across the ML lifecycle and production software.</p>
         </div>
-        <a href="An_End_to_End_Data_Engineering_Pipeline_for_AI_Assisted_Project_Domain_Classification_Using_Multi_Source_Data__ (1).pdf" target="_blank" class="btn-view-paper">
-          <span class="btn-view-paper-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          </span>
-          <span>Read Full Paper</span>
-          <span class="btn-view-paper-arrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </span>
+      </div>
+      <div class="timeline">
+        <div class="exp-item">
+          <span class="exp-dot"></span>
+          <div class="exp-head">
+            <span class="exp-role">Software Engineer Intern</span>
+            <span class="exp-meta">Amman, Jordan · Sep 2026 – Present</span>
+          </div>
+          <div class="exp-org">Euro Arab Insurance Group</div>
+          <ul class="exp-bullets">
+            <li>Built a full-stack, Arabic (RTL) internal IT ticketing system using React (TypeScript), FastAPI, and SQLite, featuring a multi-level approval workflow across 8 request forms with role-based permissions derived from department and job title.</li>
+            <li>Implemented secure session-based authentication, wrote 143 automated backend tests, and prepared deployment to an offline Windows Server internal environment using NSSM.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <span class="exp-dot"></span>
+          <div class="exp-head">
+            <span class="exp-role">AI, Data Science &amp; Software Development Intern</span>
+            <span class="exp-meta">Amman, Jordan · Jun – Aug 2026</span>
+          </div>
+          <div class="exp-org">ProgressSoft Corporation</div>
+          <div class="exp-track">AI &amp; Data Science Track</div>
+          <ul class="exp-bullets">
+            <li>Full ML/DL curriculum built mostly from scratch: text processing, classical ML, neural nets, transformers, compression, serving.</li>
+            <li>NLP pipeline on IMDB 50K: tokenizers, TF-IDF, Elasticsearch indexing, Logistic Regression/SVM with regularization and Optuna tuning.</li>
+            <li>MLPs, CNNs, autoencoders, LSTM/GRU and Transformers in PyTorch/TensorFlow, plus BERT fine-tuning with PEFT.</li>
+            <li>8-bit quantization, ONNX export, FastAPI serving, load-tested to 100 parallel requests.</li>
+          </ul>
+          <div class="exp-track">Software Development Track</div>
+          <ul class="exp-bullets">
+            <li>Java CLI banking app (auth, deposits, transfers), layered architecture; GitLab branching, peer review, 40+ tests.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <span class="exp-dot"></span>
+          <div class="exp-head">
+            <span class="exp-role">Data Entry Specialist</span>
+            <span class="exp-meta">Part-Time, Amman · Nov 2024 – Present</span>
+          </div>
+          <div class="exp-org">BRZ</div>
+          <ul class="exp-bullets">
+            <li>High-volume order records in Excel; workflows cutting processing time and errors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-top">
+        <div>
+          <div class="section-head"><span class="sec-num">03.</span> My Skills</div>
+          <p class="section-sub">Technologies and tools I work with.</p>
+        </div>
+      </div>
+      <div class="skill-icons">
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></div>
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="" loading="lazy"><span>PyTorch</span></div>
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" alt="" loading="lazy"><span>TensorFlow</span></div>
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" alt="" loading="lazy"><span>Scikit-learn</span></div>
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt="" loading="lazy"><span>Pandas</span></div>
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" loading="lazy"><span>PostgreSQL</span></div>
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" loading="lazy"><span>Docker</span></div>
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="" loading="lazy"><span>FastAPI</span></div>
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg" alt="" loading="lazy"><span>Azure</span></div>
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" loading="lazy"><span>React</span></div>
+        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy"><span>Git</span></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>AI &amp; LLMs</h4>
+          <div class="skill-tags">
+            <span>LLMs</span><span>GenAI</span><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>AI Agents</span><span>Transformers</span><span>Hugging Face</span><span>PEFT</span><span>LoRA/QLoRA</span><span>Prompt Engineering</span><span>NLP</span><span>Quantization</span><span>ONNX</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>ML &amp; Deep Learning</h4>
+          <div class="skill-tags">
+            <span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>CNNs</span><span>RNN/LSTM</span><span>Autoencoders</span><span>Optuna</span><span>Model Selection</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Data</h4>
+          <div class="skill-tags">
+            <span>Pandas</span><span>NumPy</span><span>ETL</span><span>Feature Engineering</span><span>PostgreSQL</span><span>pgvector</span><span>Vector Databases</span><span>Elasticsearch</span><span>Power BI</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Deployment &amp; Cloud</h4>
+          <div class="skill-tags">
+            <span>FastAPI</span><span>REST APIs</span><span>Docker</span><span>Azure</span><span>Linux</span><span>Git/GitHub/GitLab CI</span><span>Jupyter</span><span>Matplotlib</span><span>Seaborn</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Programming</h4>
+          <div class="skill-tags">
+            <span>Python</span><span>Java</span><span>SQL</span><span>TypeScript</span><span>React</span><span>HTML/CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS + PUBLICATIONS -->
+    <section id="certificates" class="split-section">
+      <div class="split-col">
+        <div class="section-top">
+          <div>
+            <div class="section-head"><span class="sec-num">04.</span> Certifications</div>
+            <p class="section-sub">Professional certifications and courses.</p>
+          </div>
+        </div>
+        <div class="list-card">
+          <a class="cert-card" href="https://www.udemy.com/certificate/UC-aa140bee-8bfe-4773-b05b-8ba3b9f4071b/" target="_blank" rel="noopener">
+            <span class="cert-logo udemy">U</span>
+            <span class="cert-name">AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents</span>
+            <span class="pill">Udemy</span>
+          </a>
+          <a class="cert-card" href="https://learn.nvidia.com/certificates?id=dDNUHBzJSEuOBNjXKZeVmA" target="_blank" rel="noopener">
+            <span class="cert-logo nvidia">N</span>
+            <span class="cert-name">Building Transformer-Based NLP Applications</span>
+            <span class="pill">NVIDIA</span>
+          </a>
+          <a class="cert-card" href="https://learn.nvidia.com/certificates?id=Ik_BzQQDQ42NQE48hspmjQ" target="_blank" rel="noopener">
+            <span class="cert-logo nvidia">N</span>
+            <span class="cert-name">Data Parallelism: Train Deep Learning on Multiple GPUs</span>
+            <span class="pill">NVIDIA</span>
+          </a>
+          <a class="cert-card" href="https://www.coursera.org/account/accomplishments/verify/NAZLIC4Z0WP3" target="_blank" rel="noopener">
+            <span class="cert-logo microsoft"><i></i><i></i><i></i><i></i></span>
+            <span class="cert-name">Harnessing the Power of Data with Power BI</span>
+            <span class="pill">Microsoft</span>
+          </a>
+          <div class="cert-card no-link">
+            <span class="cert-logo cisco">C</span>
+            <span class="cert-name">Introduction to Modern AI</span>
+            <span class="pill">Cisco</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-col" id="publications">
+        <div class="section-top">
+          <div>
+            <div class="section-head"><span class="sec-num">05.</span> Publications</div>
+            <p class="section-sub">Research and academic work.</p>
+          </div>
+          <a href="https://dl.acm.org/doi/10.1145/3812734.3813717" target="_blank" rel="noopener" class="text-link">Read Paper
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+        <div class="list-card research-card" onclick="openPaper()">
+          <div class="pub-row">
+            <div class="pub-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="pub-body">
+              <h4>An End-to-End Data Engineering Pipeline for AI-Assisted Project Domain Classification Using Multi-Source Data</h4>
+              <p class="pub-venue">ACM ICICS '26 · Irbid, Jordan</p>
+            </div>
+            <span class="pill">2026</span>
+          </div>
+          <div class="pub-metrics">
+            <div><strong>486</strong><span>Records</span></div>
+            <div><strong>38</strong><span>Domains</span></div>
+            <div><strong>0.05→0.52</strong><span>BERT Macro F1</span></div>
+            <div><strong>67.37%</strong><span>Accuracy</span></div>
+          </div>
+          <span class="pub-more">View details →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-top">
+        <div>
+          <div class="section-head"><span class="sec-num">06.</span> My Projects</div>
+          <p class="section-sub">Full-stack AI products — built to deploy, not just to demo.</p>
+        </div>
+        <a href="https://github.com/A7MAD-04" target="_blank" rel="noopener" class="text-link">View All Projects
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
       </div>
-    </div>
-  </section>
+      <div class="projects-grid">
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-header">
-      <div class="section-label">04 / Projects</div>
-      <h2 class="section-title">Projects</h2>
-      <p class="section-sub">Full-stack AI products — built to deploy, not just to demo</p>
-    </div>
-    <div class="projects-grid">
+        <div class="project-card" onclick="openProject('skilllink')">
+          <div class="project-thumb">
+            <span class="thumb-tag">Graduation Project</span>
+            <div class="thumb-metric">5<small>ML systems</small></div>
+            <div class="thumb-bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:70%"></i><i style="height:95%"></i></div>
+          </div>
+          <div class="project-body">
+            <div class="project-title-row">
+              <h3>SkillLink — AI Freelance Marketplace</h3>
+              <a href="https://github.com/JACOB22194/skillink-platform" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="ext-icon" title="GitHub">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+            <p>Backend/ML lead: a skill-matching recommender plus 5 ML systems covering pricing, screening, and skill-gap analysis.</p>
+            <div class="project-stack"><span>FastAPI</span><span>React/TS</span><span>PostgreSQL</span><span>Docker</span></div>
+          </div>
+        </div>
 
-      <div class="project-card" onclick="openProject('skilllink')">
-        <div class="project-header">
-          <span class="project-tag">Full-Stack AI</span>
-          <span class="project-status grad">Graduation Project</span>
+        <div class="project-card" onclick="openProject('churn')">
+          <div class="project-thumb">
+            <span class="thumb-tag">Machine Learning</span>
+            <div class="thumb-metric">0.84<small>AUC score</small></div>
+            <svg class="thumb-line" viewBox="0 0 120 40" preserveAspectRatio="none"><polyline points="0,34 15,30 30,31 45,22 60,24 75,14 90,16 105,8 120,6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <div class="project-body">
+            <div class="project-title-row">
+              <h3>Customer Churn Intelligence</h3>
+              <a href="https://github.com/A7MAD-04/customer-churn-platform" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="ext-icon" title="GitHub">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+            <p>Churn prediction with Logistic Regression, Random Forest and Gradient Boosting, SHAP explanations and a revenue-at-risk dashboard.</p>
+            <div class="project-stack"><span>Scikit-learn</span><span>FastAPI</span><span>React</span><span>Docker</span></div>
+          </div>
         </div>
-        <h3>SkillLink — AI-Powered Freelance Marketplace</h3>
-        <p>Full-stack freelance marketplace led on the backend/ML side: a skill-matching recommender plus 5 ML systems covering pricing, screening, and skill-gap analysis. Built real-time analytics pipelines tracking user activity, engagement metrics, and platform reporting for business stakeholders.</p>
-        <div class="project-metrics">
-          <span>ML Recommender</span>
-          <span>5 ML Systems</span>
-          <span>Real-time Analytics</span>
-        </div>
-        <div class="project-stack">
-          <span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Docker</span>
-        </div>
-        <div class="project-links">
-          <span class="proj-private">Private Repository</span>
-        </div>
-      </div>
 
-      <div class="project-card" onclick="openProject('churn')">
-        <div class="project-header">
-          <span class="project-tag">Machine Learning</span>
-          <span class="project-status live">● Live</span>
+        <div class="project-card" onclick="openProject('nlp')">
+          <div class="project-thumb">
+            <span class="thumb-tag">NLP</span>
+            <div class="thumb-metric">77.8%<small>accuracy</small></div>
+            <div class="thumb-split"><i style="width:58%"></i><i style="width:24%"></i><i style="width:18%"></i></div>
+          </div>
+          <div class="project-body">
+            <div class="project-title-row">
+              <h3>NLP Sentiment Analysis</h3>
+              <a href="https://github.com/A7MAD-04/nlp-sentiment-platform" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="ext-icon" title="GitHub">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+            <p>Airline tweet sentiment classifier (Linear SVM, TF-IDF) on 14,640 tweets, served via FastAPI with a React dashboard.</p>
+            <div class="project-stack"><span>Python</span><span>TF-IDF</span><span>FastAPI</span><span>React</span></div>
+          </div>
         </div>
-        <h3>Customer Churn Intelligence Platform</h3>
-        <p>End-to-end ML platform predicting customer churn using Logistic Regression, Random Forest, and Gradient Boosting with SHAP-based feature importance. Served via FastAPI REST endpoints with an interactive analytics dashboard showing churn probability scores and revenue-at-risk metrics.</p>
-        <div class="project-metrics">
-          <span>AUC: 0.84</span>
-          <span>7,043 customers</span>
-          <span>3 ML models</span>
-        </div>
-        <div class="project-stack">
-          <span>Python</span><span>Scikit-learn</span><span>FastAPI</span><span>React</span><span>Docker</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/A7MAD-04/customer-churn-platform" target="_blank" onclick="event.stopPropagation()" class="proj-link">GitHub ↗</a>
-        </div>
-      </div>
 
-      <div class="project-card" onclick="openProject('nlp')">
-        <div class="project-header">
-          <span class="project-tag">NLP</span>
-          <span class="project-status live">● Live</span>
-        </div>
-        <h3>NLP Sentiment Analysis Platform</h3>
-        <p>End-to-end NLP platform classifying airline tweet sentiment into positive, neutral, or negative in real-time. Full pipeline from raw text preprocessing to a deployed REST API and interactive React dashboard with probability charts.</p>
-        <div class="project-metrics">
-          <span>Accuracy: 77.8%</span>
-          <span>14,640 tweets</span>
-          <span>3 sentiment classes</span>
-        </div>
-        <div class="project-stack">
-          <span>Python</span><span>NLTK</span><span>Scikit-learn</span><span>FastAPI</span><span>React</span><span>Docker</span>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/A7MAD-04/nlp-sentiment-platform" target="_blank" onclick="event.stopPropagation()" class="proj-link">GitHub ↗</a>
-        </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="section-header">
-      <div class="section-label">05 / Education</div>
-      <h2 class="section-title">Education</h2>
-      <p class="section-sub">Strong academic foundation in data science</p>
-    </div>
-    <div class="edu-card">
-      <div class="edu-head">
-        <div>
-          <h3 class="edu-degree">B.S. Data Science</h3>
-          <div class="edu-school">Jordan University of Science and Technology (JUST)</div>
-        </div>
-        <div class="edu-date">Irbid, Jordan &middot; Oct 2022 – Sep 2026</div>
-      </div>
-      <div class="edu-meta">Dept. of Computer Information Systems &middot; Cumulative GPA: <strong>3.99</strong></div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="section-header">
-      <div class="section-label">06 / Skills</div>
-      <h2 class="section-title">Skills</h2>
-      <p class="section-sub">Technologies and tools I work with professionally</p>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-category">
-        <h4>AI &amp; LLMs</h4>
-        <div class="skill-tags">
-          <span>LLMs</span><span>GenAI</span><span>RAG</span><span>Transformers</span><span>Hugging Face</span><span>Fine-tuning &amp; PEFT</span><span>Prompt Engineering</span><span>NLP</span><span>Quantization</span><span>ONNX</span>
-        </div>
-      </div>
-      <div class="skill-category">
-        <h4>ML &amp; Deep Learning</h4>
-        <div class="skill-tags">
-          <span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>CNNs</span><span>RNN/LSTM</span><span>Autoencoders</span><span>Optuna</span><span>Model Selection</span>
-        </div>
-      </div>
-      <div class="skill-category">
-        <h4>Data</h4>
-        <div class="skill-tags">
-          <span>Pandas</span><span>NumPy</span><span>ETL</span><span>Feature Engineering</span><span>PostgreSQL</span><span>Elasticsearch</span><span>Power BI</span>
-        </div>
-      </div>
-      <div class="skill-category">
-        <h4>Deployment</h4>
-        <div class="skill-tags">
-          <span>FastAPI</span><span>REST APIs</span><span>Docker</span><span>Git/GitHub/GitLab CI</span><span>Jupyter</span><span>Matplotlib</span><span>Seaborn</span>
-        </div>
-      </div>
-      <div class="skill-category">
-        <h4>Programming</h4>
-        <div class="skill-tags">
-          <span>Python</span><span>Java</span><span>SQL</span><span>TypeScript</span><span>HTML/CSS</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CERTIFICATES -->
-  <section id="certificates">
-    <div class="section-header">
-      <div class="section-label">07 / Certifications</div>
-      <h2 class="section-title">Certifications</h2>
-      <p class="section-sub">Professional credentials from leading institutions</p>
-    </div>
-    <div class="certs-grid">
-      <div class="cert-card" onclick="openCert('https://learn.nvidia.com/certificates?id=dDNUHBzJSEuOBNjXKZeVmA')">
-        <div class="cert-logo nvidia">NVIDIA</div>
-        <h4>Building Transformer-Based NLP Applications</h4>
-        <p>Advanced NLP with transformer architectures for real-world production applications</p>
-        <span class="cert-link">View Certificate ↗</span>
-      </div>
-      <div class="cert-card" onclick="openCert('https://learn.nvidia.com/certificates?id=Ik_BzQQDQ42NQE48hspmjQ')">
-        <div class="cert-logo nvidia">NVIDIA</div>
-        <h4>Data Parallelism: Train Deep Learning on Multiple GPUs</h4>
-        <p>Distributed training techniques for large-scale deep learning models</p>
-        <span class="cert-link">View Certificate ↗</span>
-      </div>
-      <div class="cert-card" onclick="openCert('https://www.coursera.org/account/accomplishments/verify/NAZLIC4Z0WP3')">
-        <div class="cert-logo microsoft">Microsoft</div>
-        <h4>Harnessing the Power of Data with Power BI</h4>
-        <p>Business intelligence, data modeling, and interactive dashboards with Power BI</p>
-        <span class="cert-link">View Certificate ↗</span>
-      </div>
-      <div class="cert-card no-link">
-        <div class="cert-logo cisco">CISCO</div>
-        <h4>Introduction to Modern AI</h4>
-        <p>Foundational concepts of artificial intelligence and its real-world applications</p>
-      </div>
-    </div>
-  </section>
+  </main>
 
   <!-- CONTACT -->
   <section id="contact">
-    <div class="section-header">
-      <div class="section-label">08 / Contact</div>
-      <h2 class="section-title">Let's Connect</h2>
-      <p class="section-sub">Open to full-time roles in Data Science, ML Engineering &amp; Analytics</p>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-card">
-        <div class="contact-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6Z"/><path d="m22 6-10 7L2 6"/></svg>
-        </div>
-        <h4>Email</h4>
-        <p>ahmadalaina09@gmail.com</p>
-        <a href="mailto:ahmadalaina09@gmail.com" class="btn btn-primary">Send Email</a>
+    <div class="contact-inner">
+      <div>
+        <h2>Let's Connect!</h2>
+        <p>Open to full-time roles in Data Science, ML Engineering &amp; Analytics.</p>
       </div>
-      <div class="contact-card">
-        <div class="contact-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-        </div>
-        <h4>LinkedIn</h4>
-        <p>Connect with me professionally</p>
-        <a href="https://www.linkedin.com/in/ahmad-elaina-75ba7a319/" target="_blank" class="btn btn-primary">Connect</a>
-      </div>
-      <div class="contact-card">
-        <div class="contact-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .3.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
-        </div>
-        <h4>GitHub</h4>
-        <p>Explore my code and projects</p>
-        <a href="https://github.com/A7MAD-04" target="_blank" class="btn btn-primary">View GitHub</a>
+      <div class="contact-actions">
+        <a href="https://github.com/A7MAD-04" target="_blank" rel="noopener" class="circle-btn" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .3.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/ahmad-elaina-75ba7a319/" target="_blank" rel="noopener" class="circle-btn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a href="mailto:ahmadalaina09@gmail.com" class="circle-btn" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6Z"/><path d="m22 6-10 7L2 6"/></svg>
+        </a>
+        <a href="mailto:ahmadalaina09@gmail.com" class="btn btn-primary">
+          Get In Touch
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
       </div>
     </div>
-    <p class="contact-note">Also reachable by phone at <strong>+962 797 379 552</strong> · Arabic (Native) · English (Fluent)</p>
   </section>
 
   <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
-      <span>Ahmad Firas Elaina · Data Scientist &amp; ML Engineer</span>
-      <span class="footer-links">
-        <a href="https://github.com/A7MAD-04" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/ahmad-elaina-75ba7a319/" target="_blank">LinkedIn</a>
-        <a href="mailto:ahmadalaina09@gmail.com">Email</a>
-      </span>
+      <div class="footer-brand">
+        <svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true">
+          <path d="M20 4 L35 36 H28.5 L20 17 L11.5 36 H5 Z" fill="var(--crimson)"/>
+        </svg>
+        <span class="footer-name">Ahmad Elaina</span>
+        <span class="footer-sep"></span>
+        <span class="footer-role">Data Scientist | AI / ML Engineer</span>
+      </div>
+      <div class="footer-right">
+        <span>© <span id="year"></span> Ahmad Elaina. All rights reserved.</span>
+        <a href="#hero" class="to-top" aria-label="Back to top">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
-  <!-- PROJECT MODAL -->
+  <!-- PAPER DETAIL (shown in modal) -->
+  <template id="paper-detail">
+    <div class="m-tags"><span class="m-tag acm">ACM</span><span class="m-tag">ICICS '26 · Irbid, Jordan · May 2026</span></div>
+    <h2 class="m-title">An End-to-End Data Engineering Pipeline for AI-Assisted Project Domain Classification Using Multi-Source Data</h2>
+    <p class="m-authors">Alaa Alhowaide · <strong>Ahmad Elaina</strong> · Ayoub Malkawi · Osama Almallah · Yaqoub Alothman</p>
+    <p class="m-desc">Designed and evaluated a full ETL pipeline ingesting 486 labeled records across 38 technical domains from heterogeneous sources (JSON, CSV, unstructured text). Benchmarked Logistic Regression, Random Forest, and BERT — detecting and resolving label leakage that boosted BERT macro F1 by <strong>10×</strong> (0.05 → 0.52). Proposed a human-in-the-loop deployment strategy estimated to reduce manual classification labor by <strong>75–80%</strong> in enterprise environments.</p>
+    <div class="m-metrics">
+      <div><strong>486</strong><span>Records Curated</span></div>
+      <div><strong>38</strong><span>Technical Domains</span></div>
+      <div><strong>67.37%</strong><span>Best Test Accuracy</span></div>
+      <div><strong>75–80%</strong><span>Labor Reduction</span></div>
+    </div>
+    <div class="m-stack"><span>ETL Pipeline</span><span>BERT</span><span>Random Forest</span><span>Synthetic Data</span><span>NLP</span><span>Feature Engineering</span><span>Label Leakage</span></div>
+    <p class="m-doi">DOI: <a href="https://doi.org/10.1145/3812734.3813717" target="_blank" rel="noopener">10.1145/3812734.3813717</a></p>
+    <a href="https://dl.acm.org/doi/10.1145/3812734.3813717" target="_blank" rel="noopener" class="btn btn-primary">Read Full Paper ↗</a>
+  </template>
+
+  <!-- MODAL -->
   <div id="modal" class="modal" onclick="closeModal()">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
       <div id="modal-body"></div>
     </div>
   </div>
